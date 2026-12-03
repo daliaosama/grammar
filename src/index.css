@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Baloo 2", system-ui, sans-serif;
+  --font-sans: "Nunito", system-ui, sans-serif;
+}
+
+@keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-14px) } }
+@keyframes pop { from { transform: scale(.92); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+@keyframes shake { 0%,100% { transform: translateX(0) } 25% { transform: translateX(-8px) } 75% { transform: translateX(8px) } }
+@keyframes drift { 0%,100% { transform: translate(0,0) } 50% { transform: translate(30px,-20px) } }
+
+.animate-float { animation: float 5s ease-in-out infinite; }
+.animate-pop { animation: pop .3s ease-out; }
+.animate-shake { animation: shake .4s; }
+.animate-drift { animation: drift 12s ease-in-out infinite; }
+
+.flip { perspective: 1200px; }
+.flip-inner { transition: transform .6s; transform-style: preserve-3d; }
+.flip-inner.on { transform: rotateY(180deg); }
+.face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.back { transform: rotateY(180deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+body { font-family: var(--font-sans); background: #0f0a2a; }
